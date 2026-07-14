@@ -55,7 +55,7 @@ import { LayoutService } from '../../../../core/services/layout.service';
       background: var(--bg-elevated);
       border: 1px solid var(--border-normal);
       color: var(--text-primary);
-      font-size: 20px;
+      font-size: 18px;
       cursor: pointer;
       flex-shrink: 0;
       transition: background var(--transition-fast);

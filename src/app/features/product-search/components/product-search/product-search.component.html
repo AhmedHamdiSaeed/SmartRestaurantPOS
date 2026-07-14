@@ -164,16 +164,25 @@
                 <span class="result-item__rating">⭐ {{ result.product.rating }}</span>
               }
               <button
-                class="btn btn-sm btn-primary"
+                class="btn btn-sm btn-primary result-item__add-btn"
+                [class.added]="isAdded(result.product.id)"
                 (click)="addToOrder(result, $event)"
                 [id]="'add-product-' + result.product.id"
                 [disabled]="!result.product.isAvailable"
                 [attr.aria-label]="'Add ' + result.product.name + ' to order'"
-              >Add</button>
+              >
+                {{ isAdded(result.product.id) ? 'Added' : 'Add' }}
+              </button>
             </div>
           </div>
         }
       </div>
     }
+  </div>
+
+  <!-- Toast Notification -->
+  <div class="add-toast" [class.add-toast--visible]="lastAddedName()" role="alert" aria-live="polite">
+    <span aria-hidden="true">✅</span>
+    Added {{ lastAddedName() }} to order
   </div>
 </div>

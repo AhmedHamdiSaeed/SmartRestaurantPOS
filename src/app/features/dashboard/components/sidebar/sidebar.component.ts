@@ -47,13 +47,13 @@ import { LayoutService } from '../../../../core/services/layout.service';
       height: var(--header-height);
       flex-shrink: 0;
     }
-    .sidebar-logo__icon { font-size: 32px; flex-shrink: 0; }
+    .sidebar-logo__icon { font-size: 30px; flex-shrink: 0; }
     .sidebar-logo__text { display: flex; flex-direction: column; flex: 1; overflow: hidden; }
     .sidebar-logo__brand { font-size: var(--text-xl); font-weight: 800; color: var(--brand-primary); line-height: 1.1; }
     .sidebar-logo__sub { font-size: var(--text-sm); color: var(--text-muted); }
     .sidebar-toggle {
       margin-left: auto;
-      font-size: 22px;
+      font-size: 20px;
       color: var(--text-muted);
       border: 1px solid var(--border-subtle);
       flex-shrink: 0;
@@ -137,7 +137,7 @@ import { LayoutService } from '../../../../core/services/layout.service';
       background: rgba(245,158,11,0.12);
       color: var(--brand-primary);
     }
-    .sidebar-nav__icon { font-size: 22px; flex-shrink: 0; width: 26px; text-align: center; }
+    .sidebar-nav__icon { font-size: 20px; flex-shrink: 0; width: 26px; text-align: center; }
     .sidebar-nav__label { flex: 1; font-size: var(--text-base); }
     .sidebar-nav__badge {
       background: var(--brand-secondary);

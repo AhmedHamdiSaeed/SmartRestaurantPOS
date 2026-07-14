@@ -74,7 +74,7 @@ const KANBAN_STATUSES: OrderStatus[] = ['received', 'preparing', 'ready', 'deliv
     .search-box__icon {
       position: absolute;
       left: 10px;
-      font-size: 14px;
+      font-size: 12px;
       pointer-events: none;
       z-index: 1;
     }
@@ -128,6 +128,7 @@ const KANBAN_STATUSES: OrderStatus[] = ['received', 'preparing', 'ready', 'deliv
       border: 1px solid var(--border-subtle);
       border-radius: var(--radius-xl);
       min-height: 200px;
+      min-width: 280px;
       max-height: calc(100vh - 200px);
       overflow: hidden;
     }

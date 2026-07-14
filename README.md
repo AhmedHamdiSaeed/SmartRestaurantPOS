@@ -33,6 +33,137 @@ npm run build
 
 ## 🏗️ Architecture Overview
 
+### System Architecture Diagram
+
+```mermaid
+graph TD
+  subgraph Router["🗂️ Angular Router (Lazy-Loaded Routes)"]
+    R1["/orders → OrderBoardComponent"]
+    R2["/kitchen → KitchenMonitorComponent"]
+    R3["/search → ProductSearchComponent"]
+    R4["/offline-demo → OfflineDemoComponent"]
+  end
+
+  subgraph Core["🔧 Core (Singleton Services)"]
+    CS[ConnectionService\nSignals: isOnline / isOffline]
+    OQ[OfflineQueueService\nlocalStorage queue + replay]
+    NS[NotificationService\nToast Signals]
+    RU[retry.util.ts\nExponential backoff operator]
+  end
+
+  subgraph Stores["🧠 NgRx SignalStore Layer"]
+    OS[OrdersStore\norders · filter · stats\nordersByStatus · selectedOrder]
+    KS[KitchenStore\nload · history · trend\nalertLevel · overallLoad]
+    AI[AiAssistantStore\nstates per-order\nstreamingState · retryCount]
+    SS[SearchStore\nquery · results · recentSearches\nkeyboard nav]
+  end
+
+  subgraph Mocks["🎭 Mock Backend Services"]
+    OMS[OrdersMockService\nWebSocket sim via interval\nnew_order · status_update · priority_change]
+    KMS[KitchenMockService\nStation drift every 5s\nsimulateRush / Cooldown]
+    AMS[AiAssistantMockService\nChar-level streaming\n10% failure rate]
+    PD[mock-products.data.ts\n60+ products with scoring]
+  end
+
+  subgraph UI["🎨 UI Components"]
+    OB[OrderBoardComponent\nKanban 4 columns]
+    OC[OrderCardComponent\nPriority bar · status steps]
+    OD[OrderDetailComponent\nTimeline · AI panel @defer]
+    AP[AiPanelComponent\nStreaming suggestions]
+    KM[KitchenMonitorComponent\nSVG Gauge · Sparkline]
+    PS[ProductSearchComponent\nDebounced · highlighted]
+    SB[Sidebar + Header\nRole switcher · nav]
+  end
+
+  subgraph Shared["🧩 Shared Components"]
+    SK[SkeletonComponent]
+    BG[BadgeComponent]
+    TT[ToastComponent]
+    ES[EmptyStateComponent]
+    TP[TimeAgoPipe]
+  end
+
+  %% Router → Components
+  R1 --> OB
+  R2 --> KM
+  R3 --> PS
+  R4 --> SB
+
+  %% Components → Stores
+  OB --> OS
+  OB --> KS
+  OC --> OS
+  OD --> OS
+  OD --> AI
+  AP --> AI
+  AP --> KS
+  KM --> KS
+  PS --> SS
+
+  %% Stores → Mock Services
+  OS --> OMS
+  KS --> KMS
+  AI --> AMS
+  SS --> PD
+
+  %% Cross-store communication (key architectural link)
+  KS -->|"applyKitchenLoadEffect(load%)"| OS
+  OS -->|"selectedOrder → ngOnChanges"| AI
+
+  %% Core services
+  OS --> CS
+  OS --> OQ
+  OS --> NS
+  AI --> NS
+  OQ --> CS
+
+  %% Shared used by all
+  OB --> SK
+  OB --> ES
+  OD --> BG
+  OD --> TP
+  OC --> BG
+  OC --> TP
+  KM --> SK
+  PS --> SK
+  PS --> ES
+
+  style KS fill:#f59e0b22,stroke:#f59e0b
+  style OS fill:#3b82f622,stroke:#3b82f6
+  style AI fill:#8b5cf622,stroke:#8b5cf6
+  style SS fill:#10b98122,stroke:#10b981
+  style Core fill:#1e233322,stroke:#444
+  style Mocks fill:#ef444422,stroke:#ef4444
+```
+
+### Cross-Feature Communication
+
+```mermaid
+sequenceDiagram
+  participant K as KitchenMockService
+  participant KS as KitchenStore
+  participant OS as OrdersStore
+  participant OD as OrderDetailComponent
+  participant AI as AiAssistantStore
+  participant AMS as AiAssistantMockService
+
+  K->>KS: getKitchenLoadStream() [every 5s]
+  KS->>KS: Update load + history
+  KS->>OS: applyKitchenLoadEffect(load%)
+  OS->>OS: Re-prioritize orders (≥75%→high, ≥90%→critical)
+  OS->>OS: isDelayed = true, notify toast
+
+  note over OD: User clicks on order card
+  OD->>OS: selectedOrder changes
+  OD->>AI: fetchForOrder(order, kitchenLoad)
+  AI->>AMS: streamSuggestions(order, load)
+  AMS-->>AI: Observable<AiSuggestion[]>
+  AI->>AI: Stream char by char (25–45ms/chunk)
+  AI->>OD: suggestions[] + streamingState = 'complete'
+```
+
+### Folder Structure
+
 ```
 src/app/
 ├── core/                          # Global singleton infrastructure
@@ -63,7 +194,7 @@ src/app/
     │   ├── components/
     │   │   ├── order-board/       # Kanban board (4 columns)
     │   │   ├── order-card/        # Individual order card
-    │   │   └── order-detail/      # Expanded side panel
+    │   │   └── order-detail/      # Expanded side panel + @defer AI
     │   ├── services/
     │   │   └── orders-mock.service.ts # WebSocket simulation
     │   └── store/
@@ -155,7 +286,7 @@ Orders → AI: `OrderDetailComponent` injects `AiAssistantStore` and calls `fetc
 | `takeUntilDestroyed` | All subscriptions | Prevents memory leaks |
 | Lazy-loaded routes | All 4 feature routes | Small initial bundle |
 | `computed()` signals | Filtered orders, stats | Memoized derived state |
-| `@defer` candidate | AI panel | Deferred until order selected |
+| `@defer (on viewport)` | AI panel in order-detail | Deferred until user scrolls to it; `@loading`, `@placeholder`, `@error` blocks all present |
 | Virtual scroll (ready) | Product search results | Handles 500+ products |
 
 ---
@@ -200,6 +331,10 @@ npm run test:coverage # Generate HTML coverage report
 | `ai-assistant.store.spec.ts` | Streaming states, deduplication, retry, dismissal |
 | `kitchen.store.spec.ts` | Initialization, alert levels, station sorting, trend |
 | `offline-queue.service.spec.ts` | Enqueue, remove, clear, localStorage persistence, state recovery |
+| `order-card.component.spec.ts` | Rendering, priority bar, CSS classes, events, keyboard a11y |
+| `order-board.component.spec.ts` | Kanban columns, toolbar, filter interactions, detail panel |
+| `order-detail.component.spec.ts` | Timeline, advance button, customer info, items, defer AI section |
+| `cross-feature.integration.spec.ts` | Kitchen→Orders priority chain, Kanban filtering, AI deduplication, offline queue |
 
 ---
 
