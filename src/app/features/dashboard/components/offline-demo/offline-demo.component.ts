@@ -34,7 +34,7 @@ import { OfflineQueueItem } from '../../../../core/models/app.model';
       border-radius: var(--radius-lg);
     }
     .connection-icon {
-      font-size: 48px;
+      font-size: 46px;
       transition: filter var(--transition-normal);
     }
     .connection-icon--offline { filter: grayscale(1); }
@@ -74,7 +74,7 @@ import { OfflineQueueItem } from '../../../../core/models/app.model';
       justify-content: center;
       color: var(--text-muted);
     }
-    .empty-queue__icon { font-size: 24px; }
+    .empty-queue__icon { font-size: 22px; }
 
     .queue-list { display: flex; flex-direction: column; gap: var(--space-sm); }
     .queue-item {
@@ -93,7 +93,7 @@ import { OfflineQueueItem } from '../../../../core/models/app.model';
       animation: pulse 1s infinite;
     }
     .queue-item--failed { border-color: rgba(239,68,68,0.4); }
-    .queue-item__icon { font-size: 18px; flex-shrink: 0; }
+    .queue-item__icon { font-size: 16px; flex-shrink: 0; }
     .queue-item__info { flex: 1; display: flex; flex-direction: column; gap: 2px; }
     .queue-item__type { color: var(--text-primary); }
     .queue-item__details { color: var(--text-secondary); word-break: break-word; }

@@ -87,7 +87,7 @@ import { KitchenMockService } from '../../services/kitchen-mock.service';
       50%       { border-color: rgba(239,68,68,0.9); }
     }
     .station-card__header { display: flex; align-items: center; gap: var(--space-sm); }
-    .station-icon { font-size: 24px; flex-shrink: 0; }
+    .station-icon { font-size: 22px; flex-shrink: 0; }
     .station-card__name { font-size: var(--text-base); font-weight: 600; flex: 1; }
     .station-card__load { font-size: var(--text-base); font-weight: 700; }
     .station-bar {

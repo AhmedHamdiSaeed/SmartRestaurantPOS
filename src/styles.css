@@ -83,16 +83,16 @@
   --font-sans: 'Inter', system-ui, -apple-system, sans-serif;
   --font-mono: 'JetBrains Mono', 'Fira Code', monospace;
 
-  /* Font Sizes — large scale */
-  --text-xs:   15px;
-  --text-sm:   17px;
-  --text-base: 18px;
-  --text-md:   20px;
-  --text-lg:   22px;
-  --text-xl:   26px;
-  --text-2xl:  30px;
-  --text-3xl:  38px;
-  --text-4xl:  48px;
+  /* Font Sizes — responsive scale */
+  --text-xs:   12px;
+  --text-sm:   14px;
+  --text-base: 16px;
+  --text-md:   18px;
+  --text-lg:   20px;
+  --text-xl:   24px;
+  --text-2xl:  28px;
+  --text-3xl:  36px;
+  --text-4xl:  44px;
 
   /* Shadows */
   --shadow-sm:    0 1px 3px rgba(0,0,0,0.4);
@@ -126,7 +126,7 @@
 *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 
 html {
-  font-size: 19px;
+  font-size: 16px;
   scroll-behavior: smooth;
   -webkit-text-size-adjust: 100%;
 }

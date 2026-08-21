@@ -37,7 +37,7 @@ import {
       border-bottom: 1px solid var(--border-subtle);
       background: rgba(139,92,246,0.05);
     }
-    .ai-icon { font-size: 16px; }
+    .ai-icon { font-size: 14px; }
     .ai-panel__label { font-size: var(--text-sm); font-weight: 600; color: var(--text-primary); }
     .ai-spinner { font-size: 14px; color: var(--brand-accent); display: inline-block; }
     .ai-panel__status { font-size: var(--text-xs); font-weight: 600; }
@@ -83,7 +83,7 @@ import {
       align-items: flex-start;
       gap: var(--space-sm);
     }
-    .suggestion-icon { font-size: 16px; flex-shrink: 0; }
+    .suggestion-icon { font-size: 14px; flex-shrink: 0; }
     .suggestion-card__title { font-size: var(--text-sm); font-weight: 700; color: var(--text-primary); }
     .suggestion-confidence { font-size: 10px; color: var(--text-muted); flex-shrink: 0; }
     .suggestion-dismiss {

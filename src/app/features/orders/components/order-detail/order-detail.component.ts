@@ -144,6 +144,32 @@ import { AiPanelComponent } from '../../../ai-assistant/components/ai-panel/ai-p
       padding-top: var(--space-sm);
       margin-top: var(--space-xs);
     }
+
+    /* ---- @defer placeholder / loading / error ---- */
+    .ai-defer-placeholder,
+    .ai-defer-loading {
+      display: flex;
+      align-items: center;
+      gap: var(--space-sm);
+      padding: var(--space-md);
+      background: var(--bg-elevated);
+      border: 1px dashed var(--border-subtle);
+      border-radius: var(--radius-md);
+      color: var(--text-muted);
+      font-size: var(--text-xs);
+    }
+    .ai-defer-loading__spinner {
+      animation: spin 1.5s linear infinite;
+      display: inline-block;
+    }
+    .ai-defer-error {
+      padding: var(--space-sm) var(--space-md);
+      background: rgba(239,68,68,0.08);
+      border: 1px solid rgba(239,68,68,0.2);
+      border-radius: var(--radius-md);
+      color: var(--text-danger);
+      font-size: var(--text-xs);
+    }
   `]
 })
 export class OrderDetailComponent implements OnChanges {

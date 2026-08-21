@@ -151,10 +151,26 @@
       </div>
     </section>
 
-    <!-- AI Panel -->
+    <!-- AI Panel — deferred until visible to reduce initial render work -->
     <section class="detail-section" aria-labelledby="ai-heading">
       <h3 class="detail-section__title" id="ai-heading">🤖 AI Recommendations</h3>
-      <app-ai-panel [order]="order"></app-ai-panel>
+      @defer (on viewport; prefetch on idle) {
+        <app-ai-panel [order]="order"></app-ai-panel>
+      } @loading (minimum 300ms) {
+        <div class="ai-defer-loading" aria-label="Loading AI recommendations">
+          <div class="ai-defer-loading__spinner">⚙️</div>
+          <span class="ai-defer-loading__text">Initialising AI…</span>
+        </div>
+      } @placeholder {
+        <div class="ai-defer-placeholder" aria-hidden="true">
+          <span>🤖</span>
+          <span>AI panel will load when visible</span>
+        </div>
+      } @error {
+        <div class="ai-defer-error" role="alert">
+          <span>⚠️ Could not load AI panel</span>
+        </div>
+      }
     </section>
   </div>
 </aside>

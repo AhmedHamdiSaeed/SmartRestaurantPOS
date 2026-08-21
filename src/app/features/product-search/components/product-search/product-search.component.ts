@@ -5,6 +5,8 @@ import {
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { SearchStore } from '../../store/search.store';
+import { OrdersStore } from '../../../orders/store/orders.store';
+import { NotificationService } from '../../../../core/services/notification.service';
 import { SkeletonComponent } from '../../../../shared/components/skeleton/skeleton.component';
 import { EmptyStateComponent } from '../../../../shared/components/empty-state/empty-state.component';
 import { ProductSearchResult, PRODUCT_CATEGORIES, ProductCategory } from '../../../../core/models/product.model';
@@ -39,7 +41,7 @@ import { ProductSearchResult, PRODUCT_CATEGORIES, ProductCategory } from '../../
     .search-input__icon {
       position: absolute;
       left: 14px;
-      font-size: 16px;
+      font-size: 14px;
       pointer-events: none;
       z-index: 1;
     }
@@ -61,7 +63,7 @@ import { ProductSearchResult, PRODUCT_CATEGORIES, ProductCategory } from '../../
       border: none;
       color: var(--text-muted);
       cursor: pointer;
-      font-size: 14px;
+      font-size: 12px;
       padding: 4px;
       display: flex;
       align-items: center;
@@ -108,7 +110,7 @@ import { ProductSearchResult, PRODUCT_CATEGORIES, ProductCategory } from '../../
       white-space: nowrap;
       letter-spacing: 0.01em;
     }
-    .category-chip .cat-icon { font-size: 20px; line-height: 1; }
+    .category-chip .cat-icon { font-size: 18px; line-height: 1; }
     .category-chip:hover { border-color: var(--border-normal); color: var(--text-primary); transform: translateY(-1px); }
     .category-chip--active {
       background: rgba(245,158,11,0.15);
@@ -272,6 +274,8 @@ import { ProductSearchResult, PRODUCT_CATEGORIES, ProductCategory } from '../../
 })
 export class ProductSearchComponent {
   protected readonly searchStore = inject(SearchStore);
+  protected readonly ordersStore = inject(OrdersStore);
+  protected readonly notificationService = inject(NotificationService);
   readonly categories = PRODUCT_CATEGORIES;
 
   /** Name of the last product added — drives the toast notification */
@@ -370,6 +374,31 @@ export class ProductSearchComponent {
   private _triggerAdd(result: ProductSearchResult): void {
     const { product } = result;
     if (!product.isAvailable) return;
+
+    let selectedOrderId = this.ordersStore.selectedOrderId();
+    
+    // Fallback: If no order is explicitly selected, auto-select an open one for a seamless UX
+    if (!selectedOrderId) {
+      const orders = this.ordersStore.orders();
+      const openOrder = orders.find(o => o.status === 'received' || o.status === 'preparing') || orders[0];
+      
+      if (openOrder) {
+        selectedOrderId = openOrder.id;
+        this.ordersStore.selectOrder(selectedOrderId);
+      } else {
+        this.notificationService.warning('No Order Available', 'Please create an order before adding items.');
+        return;
+      }
+    }
+
+    // Add item to the order store
+    this.ordersStore.addOrderItem(selectedOrderId, {
+      name: product.name,
+      price: product.price,
+      quantity: 1,
+      allergens: product.allergens,
+      category: product.category
+    });
 
     // Save to recent searches (store logic) without closing the panel
     const q = this.searchStore.query().trim();
