@@ -31,10 +31,42 @@ npm run build
 
 ---
 
+## 🎨 UX/UI Design
+
+This project includes a complete UX/UI design specification tailored for the Angular Restaurant POS system.
+
+The UX design covers:
+
+- Authentication & PIN Login
+- POS / Order Workspace & Modifiers
+- Table Floor Plan Management
+- Kitchen Display System (KDS)
+- Payments & Checkout Calculations
+- Order Management & Filtering
+- Restaurant Reports & Manager Dashboard
+- Menu & Inventory Management
+- Staff Roles & Operational Settings
+- Complete Component Design System & Accessibility
+
+### UX Documentation
+
+👉 **[View UX/UI Design Documentation](./docs/ux-design/README.md)**
+
+---
+
 ## 🏗️ Architecture Overview
 
 ```
-src/app/
+restaurant-pos/
+├── docs/                                  # UX/UI Specifications & Design System
+│   └── ux-design/
+│       ├── README.md                      # UX Overview & Target Users
+│       ├── user-flows/                    # Interactive sequence diagrams & flows
+│       ├── wireframes/                    # Layout blueprints (POS, Tables, KDS)
+│       ├── screens/                       # Screen-by-screen detailed specs
+│       └── design-system/                 # CSS tokens, UI components, states
+│
+├── src/app/
 ├── core/                          # Global singleton infrastructure
 │   ├── models/                    # TypeScript interfaces & enums
 │   │   ├── order.model.ts         # Order, OrderStatus, OrderChannel
