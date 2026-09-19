@@ -170,6 +170,21 @@ import { AiPanelComponent } from '../../../ai-assistant/components/ai-panel/ai-p
       color: var(--text-danger);
       font-size: var(--text-xs);
     }
+
+    /* ---- Mobile Responsive Sheet ---- */
+    @media (max-width: 640px) {
+      .detail-panel {
+        position: fixed;
+        top: 0;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        width: 100% !important;
+        min-width: 100% !important;
+        z-index: var(--z-modal);
+        box-shadow: var(--shadow-xl);
+      }
+    }
   `]
 })
 export class OrderDetailComponent implements OnChanges {

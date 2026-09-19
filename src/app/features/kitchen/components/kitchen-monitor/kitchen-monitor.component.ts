@@ -107,6 +107,23 @@ import { KitchenMockService } from '../../services/kitchen-mock.service';
       font-size: var(--text-sm);
       color: var(--text-muted);
     }
+
+    /* ---- Mobile Responsive ---- */
+    @media (max-width: 640px) {
+      .kitchen-monitor {
+        padding: var(--space-md);
+        gap: var(--space-md);
+      }
+      .overall-load {
+        flex-direction: column;
+        padding: var(--space-lg);
+        text-align: center;
+        gap: var(--space-md);
+      }
+      .stations-grid {
+        grid-template-columns: 1fr;
+      }
+    }
   `]
 })
 export class KitchenMonitorComponent implements OnInit {

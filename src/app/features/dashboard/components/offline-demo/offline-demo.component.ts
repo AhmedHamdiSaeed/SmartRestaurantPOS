@@ -118,6 +118,26 @@ import { OfflineQueueItem } from '../../../../core/models/app.model';
     }
     .explanation-step__title { font-size: var(--text-sm); font-weight: 700; margin-bottom: 4px; }
     .explanation-step__desc { line-height: 1.6; }
+
+    /* ---- Mobile Responsive ---- */
+    @media (max-width: 640px) {
+      .offline-workspace {
+        padding: var(--space-md);
+        gap: var(--space-md);
+      }
+      .connection-display {
+        flex-direction: column;
+        text-align: center;
+        gap: var(--space-md);
+      }
+      .queue-item {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+      .queue-item__status {
+        align-self: flex-end;
+      }
+    }
   `]
 })
 export class OfflineDemoComponent {

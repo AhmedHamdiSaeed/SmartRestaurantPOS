@@ -270,6 +270,40 @@ import { ProductSearchResult, PRODUCT_CATEGORIES, ProductCategory } from '../../
       background: #16a34a !important;
       border-color: #16a34a !important;
     }
+
+    /* ---- Mobile Responsive ---- */
+    @media (max-width: 640px) {
+      .search-workspace {
+        padding: var(--space-md);
+        gap: var(--space-md);
+      }
+      .search-keyboard-hints {
+        display: none;
+      }
+      .category-filters {
+        flex-wrap: nowrap;
+        overflow-x: auto;
+        padding-bottom: 4px;
+        scroll-behavior: smooth;
+        -webkit-overflow-scrolling: touch;
+      }
+      .category-chip {
+        padding: 8px 12px;
+        font-size: var(--text-xs);
+      }
+      .result-item {
+        padding: var(--space-md);
+      }
+      .result-item__main {
+        gap: var(--space-sm);
+      }
+      .result-item__category-icon {
+        font-size: 24px;
+      }
+      .result-item__name {
+        font-size: var(--text-base);
+      }
+    }
   `]
 })
 export class ProductSearchComponent {

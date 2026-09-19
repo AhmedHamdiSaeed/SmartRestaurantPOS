@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <rect width="64" height="64" rx="16" fill="#11141f"/>
+  <rect x="2" y="2" width="60" height="60" rx="14" fill="none" stroke="#f59e0b" stroke-width="2" stroke-opacity="0.5"/>
+  <!-- Food Cloche & Plate -->
+  <path d="M16 42h32c1.1 0 2-.9 2-2 0-9.94-8.06-18-18-18s-18 8.06-18 18c0 1.1.9 2 2 2z" fill="#f59e0b"/>
+  <circle cx="32" cy="18" r="3.5" fill="#fcd34d"/>
+  <path d="M12 46h40c1.1 0 2 .9 2 2s-.9 2-2 2H12c-1.1 0-2-.9-2-2s.9-2 2-2z" fill="#f59e0b"/>
+</svg>

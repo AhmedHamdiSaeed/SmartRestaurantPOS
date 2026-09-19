@@ -190,6 +190,33 @@ const KANBAN_STATUSES: OrderStatus[] = ['received', 'preparing', 'ready', 'deliv
     @media (max-width: 700px) {
       .kanban-board { grid-template-columns: 1fr; }
     }
+    @media (max-width: 640px) {
+      .board-toolbar {
+        padding: var(--space-md);
+        flex-direction: column;
+        align-items: stretch;
+      }
+      .board-toolbar__left,
+      .board-toolbar__right {
+        width: 100%;
+        justify-content: space-between;
+      }
+      .search-box {
+        width: 100%;
+      }
+      .search-box__input {
+        max-width: 100%;
+        width: 100%;
+      }
+      .channel-filter {
+        width: 100%;
+        overflow-x: auto;
+        padding-bottom: 2px;
+      }
+      .kanban-board {
+        padding: var(--space-md);
+      }
+    }
   `]
 })
 export class OrderBoardComponent implements OnInit {
